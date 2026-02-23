@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suresh AI Assistant</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:'Inter',sans-serif;
+background:radial-gradient(circle at top,#05070f,#02030a);
+color:#e5e7eb;
+overflow-x:hidden;
+}
+
+h1,h2,h3{font-family:'Orbitron',sans-serif}
+
+nav{
+position:fixed;
+top:0;width:100%;
+padding:16px 40px;
+background:rgba(5,7,15,.7);
+backdrop-filter:blur(10px);
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid rgba(255,255,255,.05);
+z-index:1000;
+}
+
+nav h1{color:#00e5ff;font-size:22px}
+nav ul{display:flex;gap:30px;list-style:none}
+nav ul li{font-size:14px;color:#9ca3af}
+nav button{
+background:transparent;
+border:1px solid rgba(0,229,255,.4);
+color:#00e5ff;
+padding:8px 18px;
+border-radius:6px;
+}
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:0 20px;
+}
+
+.hero h1{
+font-size:64px;
+margin-bottom:20px;
+}
+
+.hero span{color:#00e5ff;text-shadow:0 0 15px rgba(0,229,255,.7)}
+.hero p{font-size:18px;color:#9ca3af;max-width:720px;margin:auto}
+
+.buttons{margin-top:40px;display:flex;justify-content:center;gap:20px}
+.buttons button{
+padding:14px 34px;
+border-radius:12px;
+border:1px solid rgba(0,229,255,.5);
+background:rgba(0,229,255,.1);
+color:#00e5ff;
+cursor:pointer;
+}
+
+section{padding:120px 20px;text-align:center}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:26px;
+max-width:1150px;
+margin:auto;
+}
+
+.card{
+background:rgba(255,255,255,.03);
+border:1px solid rgba(255,255,255,.06);
+padding:32px;
+border-radius:18px;
+}
+
+.card h3{color:#00e5ff;margin-bottom:12px}
+
+.cta{
+background:linear-gradient(90deg,#05070f,#0b1220);
+padding:120px 20px;
+text-align:center;
+}
+
+.cta input{
+width:320px;
+padding:14px 20px;
+border-radius:30px;
+border:none;
+outline:none;
+margin-top:20px;
+background:#020d1c;
+color:#00e5ff;
+}
+
+.cta button{
+margin-top:15px;
+padding:14px 40px;
+border-radius:14px;
+border:1px solid rgba(0,229,255,.6);
+background:rgba(0,229,255,.12);
+color:#00e5ff;
+cursor:pointer;
+}
+
+.spotifyBox{
+margin-top:25px;
+max-width:420px;
+margin-inline:auto;
+border-radius:12px;
+overflow:hidden;
+border:1px solid rgba(0,229,255,.6);
+}
+
+footer{
+padding:45px 20px;
+border-top:1px solid rgba(255,255,255,.06);
+text-align:center;
+font-size:13px;
+color:#6b7280;
+background:#05070f;
+}
+
+.glow-name{
+color:#00e5ff;
+font-weight:600;
+text-shadow:0 0 12px rgba(0,229,255,.9);
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<h1>Suresh AI</h1>
+<ul>
+<li>Features</li>
+<li>Showcase</li>
+<li>Use Cases</li>
+<li>Contact</li>
+</ul>
+<button>Try Demo</button>
+</nav>
+
+<div class="hero">
+<div>
+<h1>Suresh <span>AI Assistant</span></h1>
+<p>Your intelligent digital partner for smarter automation, predictive analytics, and futuristic AI-driven solutions.</p>
+<div class="buttons">
+<button onclick="speak('Welcome to Suresh AI Assistant')">Greet Me</button>
+<button onclick="speak('Let me know how I can help you')">Talk to AI</button>
+</div>
+</div>
+</div>
+
+<section>
+<h2>How <span style="color:#00e5ff">Suresh AI</span> Works</h2>
+<div class="grid">
+<div class="card"><h3>Smart Automation</h3><p>AI-powered workflows.</p></div>
+<div class="card"><h3>Conversational AI</h3><p>Human-like interactions.</p></div>
+<div class="card"><h3>Predictive Analytics</h3><p>Smart decision support.</p></div>
+<div class="card"><h3>Secure AI Cloud</h3><p>Encrypted systems.</p></div>
+</div>
+</section>
+
+<div class="cta">
+<h2>Spotify AI Music Player 🎵</h2>
+<p style="color:#9ca3af;margin-top:12px">Paste any Spotify song / playlist link</p>
+
+<input id="spotifyLink" placeholder="Paste Spotify link here">
+<br>
+<button onclick="playSpotify()">Play Song</button>
+
+<div class="spotifyBox">
+<iframe id="player" width="100%" height="90" frameborder="0" allow="encrypted-media"></iframe>
+</div>
+
+</div>
+
+<footer>
+© 2026 Suresh AI Assistant — Crafted with ❤️ & Intelligence by 
+<span class="glow-name">Anees Chandana</span>
+</footer>
+
+<script>
+function speak(text){
+ let speech = new SpeechSynthesisUtterance(text);
+ speech.lang = "en-US";
+ speech.rate = 1;
+ speech.pitch = 1;
+ window.speechSynthesis.cancel();
+ window.speechSynthesis.speak(speech);
+}
+
+function playSpotify(){
+ let link=document.getElementById("spotifyLink").value;
+ if(!link.includes("spotify")) return alert("Paste valid Spotify link");
+ let embedLink = link.replace("open.spotify.com","open.spotify.com/embed");
+ document.getElementById("player").src=embedLink;
+ speak("Now playing your song");
+}
+</script>
+
+</body>
+</html>
